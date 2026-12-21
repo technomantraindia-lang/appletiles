@@ -1,0 +1,18 @@
+# Raw print/source assets (200+ MB; web-optimized previews live in assets/)
+TILES JPEG FILES/
+herobg.png
+Apple Logo.JPG
+
+# Legal certificates & source lab PDFs (kept local for privacy & repo size)
+*.pdf
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.env
+.env.local
+*.log
+*.tmp
+scratch/
