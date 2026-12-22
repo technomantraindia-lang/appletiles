@@ -1877,3 +1877,788 @@ button:focus-visible {
     align-items: flex-start;
   }
 }
+
+/* ==========================================================================
+   Section 6: Global Export Network (Globe Banner + 4-Step Process Bar)
+   ========================================================================== */
+
+.export-network-shell {
+  width: 100%;
+}
+
+.export-network-frame {
+  background-color: var(--surface-white);
+  border-radius: clamp(20px, 2vw, 28px);
+  padding: clamp(12px, 1.15vw, 18px) clamp(12px, 1.15vw, 18px) 0;
+  box-shadow:
+    0 20px 50px -20px rgba(20, 22, 30, 0.1),
+    0 3px 14px rgba(20, 22, 30, 0.035);
+  overflow: hidden;
+}
+
+.export-network-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+  align-items: center;
+  min-height: clamp(360px, 34vw, 470px);
+  border-radius: clamp(16px, 1.45vw, 22px);
+  background: radial-gradient(circle at 72% 50%, #1d2126 0%, #15191c 46%, #131619 100%);
+  overflow: hidden;
+  padding: clamp(28px, 3.2vw, 52px) clamp(24px, 3.4vw, 54px);
+  gap: clamp(24px, 2.4vw, 36px);
+}
+
+.export-network-copy {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.export-net-eyebrow {
+  margin-bottom: clamp(14px, 1.35vw, 20px);
+}
+
+.export-net-eyebrow .eyebrow-text--light {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: #a9adb5;
+}
+
+.export-net-eyebrow .eyebrow-rule--red {
+  width: 52px;
+  height: 1.5px;
+  background-color: #c9203a;
+}
+
+.export-net-title {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(32px, 3.4vw, 54px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+  margin-bottom: clamp(14px, 1.4vw, 20px);
+}
+
+.export-net-title-white {
+  color: #ffffff;
+}
+
+.export-net-title-red {
+  color: #d61a37;
+}
+
+.export-net-desc {
+  font-size: clamp(13.5px, 1.05vw, 16px);
+  line-height: 1.58;
+  color: #c3c7cf;
+  max-width: 470px;
+  margin-bottom: clamp(24px, 2.3vw, 34px);
+}
+
+.export-net-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn-export-inquiry {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  height: clamp(46px, 3.6vw, 52px);
+  padding: 5px 5px 5px clamp(20px, 1.7vw, 26px);
+  border-radius: 999px;
+  background-color: #c91432;
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 12px 28px -10px rgba(201, 20, 50, 0.55);
+  transition: background-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.btn-export-inquiry:hover,
+.btn-export-inquiry:focus-visible {
+  background-color: #b00f29;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -10px rgba(201, 20, 50, 0.65);
+}
+
+.btn-export-inquiry-label {
+  font-size: clamp(13.5px, 0.98vw, 15px);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.btn-export-inquiry-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(36px, 2.85vw, 42px);
+  height: clamp(36px, 2.85vw, 42px);
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #c91432;
+  flex-shrink: 0;
+}
+
+.btn-export-inquiry-circle .icon-arrow-ne {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.22s ease;
+}
+
+.btn-export-inquiry:hover .btn-export-inquiry-circle .icon-arrow-ne {
+  transform: translate(1.5px, -1.5px);
+}
+
+.export-iec-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(46px, 3.6vw, 52px);
+  padding: 0 clamp(20px, 1.8vw, 28px);
+  border-radius: 999px;
+  background-color: #f4f4f1;
+  color: #16191e;
+  font-size: clamp(13px, 0.96vw, 14.5px);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* Right Globe Visual */
+.export-globe-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 470px;
+  margin: -30px auto -30px;
+  justify-self: end;
+}
+
+.export-globe-glow {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(214, 26, 55, 0.28) 0%, rgba(214, 26, 55, 0.06) 58%, transparent 76%);
+  filter: blur(18px);
+  pointer-events: none;
+  animation: globeBreath 5.5s ease-in-out infinite;
+}
+
+@keyframes globeBreath {
+  0%, 100% { opacity: 0.72; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
+
+.export-globe-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: lighten;
+  mask-image: radial-gradient(circle at center, #000 56%, rgba(0, 0, 0, 0.78) 72%, transparent 97%);
+  -webkit-mask-image: radial-gradient(circle at center, #000 56%, rgba(0, 0, 0, 0.78) 72%, transparent 97%);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Floating Glass Standard Callouts */
+.globe-callout {
+  position: absolute;
+  z-index: 3;
+  padding: 6px 13px;
+  border-radius: 8px;
+  background: rgba(58, 63, 70, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f3f4f6;
+  font-size: clamp(10.5px, 0.8vw, 12px);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.45);
+}
+
+.globe-callout-accent {
+  color: #e84862;
+  font-weight: 600;
+}
+
+.globe-callout--usa {
+  left: -18%;
+  top: 41%;
+}
+
+.globe-callout--iso {
+  right: -3%;
+  top: 19%;
+}
+
+.globe-callout--intertek {
+  right: 2%;
+  bottom: 13%;
+}
+
+/* Bottom 4-Step White Process Bar */
+.export-steps-bar {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: clamp(18px, 1.75vw, 24px) clamp(8px, 1vw, 16px);
+  background-color: var(--surface-white);
+}
+
+.export-step-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 4px 16px;
+  border-right: 1px solid #e7e5df;
+}
+
+.export-step-item:last-child {
+  border-right: none;
+}
+
+.export-step-num {
+  font-size: clamp(12px, 0.92vw, 13.5px);
+  font-weight: 600;
+  color: #7c8089;
+  font-variant-numeric: tabular-nums;
+}
+
+.export-step-label {
+  font-size: clamp(12.5px, 0.96vw, 14.5px);
+  font-weight: 500;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Section 7: Packing & Loading (Container-Ready Export Packaging)
+   ========================================================================== */
+
+.packing-card {
+  padding: clamp(26px, 2.8vw, 42px) clamp(24px, 3vw, 44px);
+}
+
+.packing-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.38fr);
+  align-items: center;
+  gap: clamp(24px, 3vw, 48px);
+}
+
+.packing-eyebrow {
+  margin-bottom: clamp(10px, 1vw, 14px);
+}
+
+.packing-eyebrow .eyebrow-text {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.packing-eyebrow .eyebrow-rule {
+  width: 44px;
+  height: 1px;
+  background-color: #cfccc4;
+}
+
+.packing-title {
+  margin-bottom: clamp(10px, 1vw, 14px);
+}
+
+.packing-copy {
+  font-size: clamp(13.5px, 0.98vw, 15px);
+  line-height: 1.56;
+  color: var(--ink-body);
+  max-width: 390px;
+  margin-bottom: clamp(20px, 1.9vw, 26px);
+}
+
+.packing-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.4vw, 20px);
+}
+
+.packing-spec-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: 8px;
+  padding: clamp(18px, 1.75vw, 24px);
+  border-radius: 16px;
+  background-color: #fcfcfb;
+  border: 1px solid #e4e1d9;
+  min-height: 224px;
+  overflow: hidden;
+  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.packing-spec-card:hover {
+  border-color: #d3cec2;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -18px rgba(20, 22, 30, 0.16);
+}
+
+.packing-spec-text {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+  z-index: 2;
+}
+
+.packing-spec-title {
+  font-size: clamp(16px, 1.25vw, 19px);
+  font-weight: 700;
+  color: var(--ink-primary);
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.packing-spec-sub {
+  font-size: clamp(12px, 0.9vw, 13.5px);
+  color: #5c6068;
+  margin-top: 3px;
+}
+
+.packing-spec-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 28px;
+}
+
+.packing-spec-list li {
+  position: relative;
+  padding-left: 12px;
+  font-size: clamp(11.5px, 0.85vw, 12.8px);
+  font-weight: 500;
+  color: #464952;
+  line-height: 1.35;
+}
+
+.packing-spec-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.48em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: #7c7f86;
+}
+
+.packing-spec-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.packing-art-img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.packing-art-img--pallet {
+  max-height: 178px;
+  transform: scale(1.06);
+}
+
+.packing-art-img--container {
+  max-height: 184px;
+  transform: scale(1.06);
+}
+
+/* ==========================================================================
+   Section 8: Export Advantages (Built for B2B & Retail Partners)
+   ========================================================================== */
+
+.advantages-card {
+  padding: clamp(24px, 2.5vw, 38px) clamp(24px, 3vw, 44px);
+}
+
+.advantages-eyebrow {
+  margin-bottom: 10px;
+}
+
+.advantages-eyebrow .eyebrow-text {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.advantages-eyebrow .eyebrow-rule {
+  width: 44px;
+  height: 1px;
+  background-color: #cfccc4;
+}
+
+.advantages-title {
+  margin-bottom: clamp(18px, 1.8vw, 26px);
+  font-size: clamp(26px, 2.3vw, 35px);
+}
+
+.advantages-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.25vw, 18px);
+}
+
+.advantage-tile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: clamp(16px, 1.45vw, 20px) clamp(14px, 1.35vw, 18px);
+  border-radius: 14px;
+  border: 1px solid #e5e2da;
+  background-color: var(--surface-white);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.advantage-tile:hover {
+  border-color: #d3cec2;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -16px rgba(20, 22, 30, 0.14);
+}
+
+.advantage-icon {
+  width: 36px;
+  height: 36px;
+  color: #a61e34;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.advantage-icon svg {
+  width: 34px;
+  height: 34px;
+}
+
+.advantage-copy {
+  min-width: 0;
+}
+
+.advantage-title {
+  font-size: clamp(13.5px, 1vw, 15.5px);
+  font-weight: 700;
+  color: var(--ink-primary);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin-bottom: 3px;
+}
+
+.advantage-desc {
+  font-size: clamp(11px, 0.8vw, 12px);
+  color: #5c6068;
+  line-height: 1.38;
+}
+
+/* ==========================================================================
+   Section 9: Applications & Dedicated Export Desk
+   ========================================================================== */
+
+.applications-card {
+  padding: clamp(24px, 2.5vw, 36px) clamp(24px, 3vw, 44px);
+}
+
+.applications-eyebrow {
+  margin-bottom: clamp(14px, 1.35vw, 18px);
+}
+
+.applications-eyebrow .eyebrow-text {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.applications-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(270px, 1.82fr);
+  gap: clamp(12px, 1.25vw, 18px);
+  align-items: stretch;
+}
+
+.app-photo-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  min-height: clamp(118px, 9.8vw, 142px);
+  background-color: #d8d3c9;
+  isolation: isolate;
+}
+
+.app-photo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.app-photo-card:hover .app-photo-img {
+  transform: scale(1.06);
+}
+
+.app-photo-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 18, 22, 0) 42%, rgba(16, 18, 22, 0.72) 100%);
+  pointer-events: none;
+}
+
+.app-photo-label {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  z-index: 2;
+  font-size: clamp(13.5px, 1vw, 15.5px);
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.export-desk-card {
+  position: relative;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #161a20 0%, #101419 100%);
+  padding: clamp(18px, 1.7vw, 24px) clamp(20px, 1.9vw, 28px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  overflow: hidden;
+  min-height: clamp(118px, 9.8vw, 142px);
+  box-shadow: 0 18px 36px -18px rgba(16, 20, 25, 0.52);
+}
+
+.desk-watermark {
+  position: absolute;
+  right: -24px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 158px;
+  height: 158px;
+  pointer-events: none;
+}
+
+.desk-info {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.desk-eyebrow {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: #9ba0a9;
+  margin-bottom: 2px;
+}
+
+.desk-title {
+  font-size: clamp(17px, 1.35vw, 21px);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.015em;
+  margin-bottom: 4px;
+}
+
+.desk-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.desk-link {
+  font-size: clamp(12.5px, 0.92vw, 13.8px);
+  color: #c8ccd3;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.desk-link:hover,
+.desk-link:focus-visible {
+  color: #ffffff;
+}
+
+.desk-arrow-btn {
+  position: relative;
+  z-index: 2;
+  width: clamp(40px, 3vw, 46px);
+  height: clamp(40px, 3vw, 46px);
+  border-radius: 50%;
+  background-color: #cc1131;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px -6px rgba(204, 17, 49, 0.6);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.desk-arrow-btn .icon-arrow-ne {
+  width: 17px;
+  height: 17px;
+  transition: transform 0.2s ease;
+}
+
+.desk-arrow-btn:hover,
+.desk-arrow-btn:focus-visible {
+  background-color: #b10e2a;
+  transform: scale(1.06);
+}
+
+.desk-arrow-btn:hover .icon-arrow-ne {
+  transform: translate(1.5px, -1.5px);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints for Export Showcase Sections (6, 7, 8 & 9)
+   ========================================================================== */
+
+@media (max-width: 1260px) {
+  .globe-callout--usa {
+    left: -6%;
+  }
+}
+
+@media (max-width: 1180px) {
+  .applications-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .export-desk-card {
+    grid-column: 1 / -1;
+  }
+
+  .advantages-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .packing-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1024px) {
+  .export-network-hero {
+    grid-template-columns: 1fr;
+    padding: 34px 28px 28px;
+  }
+
+  .export-globe-stage {
+    justify-self: center;
+    max-width: 390px;
+    margin: 8px auto 0;
+  }
+
+  .globe-callout--usa {
+    left: 2%;
+    top: 38%;
+  }
+
+  .globe-callout--iso {
+    right: 2%;
+    top: 14%;
+  }
+
+  .globe-callout--intertek {
+    right: 4%;
+    bottom: 10%;
+  }
+
+  .export-steps-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 12px;
+  }
+
+  .export-step-item:nth-child(2) {
+    border-right: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .packing-specs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .applications-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .advantages-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .export-network-hero {
+    padding: 26px 20px 24px;
+  }
+
+  .globe-callout {
+    font-size: 9.5px;
+    padding: 4px 9px;
+  }
+
+  .export-steps-bar {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .export-step-item {
+    justify-content: flex-start;
+    border-right: none;
+    padding: 4px 8px;
+  }
+
+  .packing-spec-card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .packing-spec-list {
+    margin-top: 16px;
+  }
+
+  .packing-art-img--pallet,
+  .packing-art-img--container {
+    max-height: 160px;
+    transform: none;
+  }
+}
