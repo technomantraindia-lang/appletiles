@@ -5,6 +5,13 @@ Apple Logo.JPG
 
 # Legal certificates & source lab PDFs (kept local for privacy & repo size)
 *.pdf
+!assets/certificats/ISO NEW CERTIFICATE.pdf
+!assets/certificats/600X100MM CERAMIC BORDER TILES.pdf
+!assets/certificats/300X300MM FLOOR TILES.pdf
+!assets/certificats/DELH26008978-REV1-pages-27-28.pdf
+!assets/4x24 BORDER TILES.pdf
+!assets/4” x 24” Export Series.pdf
+!assets/12x12 DIGITAL VITRIFIED.pdf
 
 # OS & editor files
 .DS_Store
