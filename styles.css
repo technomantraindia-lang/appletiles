@@ -1877,6 +1877,18 @@ button:focus-visible {
   text-decoration: underline;
 }
 
+.contact-val-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 7px;
+}
+
+.contact-sep {
+  font-size: 12px;
+  color: #7f848e;
+}
+
 .contact-email-row {
   display: inline-flex;
   align-items: center;
@@ -3644,7 +3656,21 @@ button:focus-visible {
   color: #ffffff;
   text-decoration: none;
   letter-spacing: -0.015em;
+  white-space: nowrap;
   transition: color 0.18s ease;
+}
+
+.contact-hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.contact-hero-sep {
+  font-size: clamp(14px, 1.15vw, 17px);
+  color: rgba(255, 255, 255, 0.42);
+  font-weight: 500;
 }
 
 .contact-hero-link:hover,
@@ -3830,6 +3856,20 @@ button:focus-visible {
 
 .plant-desk-val--link {
   text-decoration: none;
+  white-space: nowrap;
+}
+
+.plant-desk-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.plant-desk-sep {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.45);
+  font-weight: 500;
 }
 
 .plant-desk-val--link:hover {

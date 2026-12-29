@@ -162,7 +162,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!whatsappBtn) return;
       const { name, summary } = buildSummary();
       const text = name ? `Hello Apple Tiles,\n\n${summary}` : "Hello Apple Tiles, I would like to inquire about ceramic border and floor tiles.";
-      whatsappBtn.href = `https://wa.me/919825234626?text=${encodeURIComponent(text)}`;
+      whatsappBtn.href = `https://wa.me/919825509087?text=${encodeURIComponent(text)}`;
     };
 
     inquiryForm.addEventListener("input", updateWhatsappHref);
