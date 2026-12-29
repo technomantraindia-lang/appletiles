@@ -5,6 +5,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const ctaLinks = ctaGroup ? ctaGroup.querySelectorAll("a") : [];
   const glassNav = document.querySelector(".header-nav");
   const navLinks = glassNav ? glassNav.querySelectorAll(".nav-link") : [];
+  const navDropdowns = glassNav ? glassNav.querySelectorAll(".nav-dropdown") : [];
+  const mobileAccordions = drawer ? drawer.querySelectorAll(".mobile-nav-accordion") : [];
   const filterButtons = document.querySelectorAll(".filter-pill");
   const collectionsGrid = document.querySelector(".collections-grid");
   const collectionCards = document.querySelectorAll(".collection-item");
@@ -41,8 +43,68 @@ document.addEventListener("DOMContentLoaded", () => {
 
     navLinks.forEach((link) => {
       link.addEventListener("click", () => {
-        navLinks.forEach((item) => item.classList.remove("is-active"));
-        link.classList.add("is-active");
+        if (link.tagName === "A") {
+          navLinks.forEach((item) => item.classList.remove("is-active"));
+          link.classList.add("is-active");
+        }
+      });
+    });
+  }
+
+  // Accessible click/Escape handling for header dropdown menus
+  if (navDropdowns.length) {
+    const closeAllDropdowns = () => {
+      navDropdowns.forEach((dd) => {
+        dd.classList.remove("is-open");
+        const trigger = dd.querySelector(".nav-dropdown-trigger");
+        if (trigger) trigger.setAttribute("aria-expanded", "false");
+      });
+    };
+
+    navDropdowns.forEach((dd) => {
+      const trigger = dd.querySelector(".nav-dropdown-trigger");
+      if (!trigger) return;
+
+      if (trigger.tagName === "BUTTON") {
+        trigger.addEventListener("click", (event) => {
+          event.stopPropagation();
+          const willOpen = !dd.classList.contains("is-open");
+          closeAllDropdowns();
+          if (willOpen) {
+            dd.classList.add("is-open");
+            trigger.setAttribute("aria-expanded", "true");
+          }
+        });
+      }
+
+      dd.querySelectorAll(".nav-dropdown-item").forEach((item) => {
+        item.addEventListener("click", () => closeAllDropdowns());
+      });
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".nav-dropdown")) {
+        closeAllDropdowns();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeAllDropdowns();
+      }
+    });
+  }
+
+  // Mobile drawer accordion toggles for Corporate & Utilities & Export
+  if (mobileAccordions.length) {
+    mobileAccordions.forEach((btn) => {
+      btn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const sub = btn.nextElementSibling;
+        if (!sub) return;
+        const willOpen = sub.hidden;
+        sub.hidden = !willOpen;
+        btn.setAttribute("aria-expanded", String(willOpen));
       });
     });
   }

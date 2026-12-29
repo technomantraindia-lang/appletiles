@@ -56,10 +56,56 @@
             <!-- Center Recessed Cutout Navigation -->
             <nav class="header-nav" aria-label="Primary Navigation">
               <a href="index.html" class="nav-link is-active" aria-current="page">Home</a>
-              <a href="about.html" class="nav-link">About</a>
+
+              <div class="nav-dropdown">
+                <button type="button" class="nav-link nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+                  <span>Corporate</span>
+                  <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 6l4 4 4-4" />
+                  </svg>
+                </button>
+                <div class="nav-dropdown-menu" role="menu">
+                  <a href="about.html" class="nav-dropdown-item" role="menuitem">
+                    <span class="dropdown-item-title">About Us</span>
+                    <span class="dropdown-item-sub">Story, Morbi Plant &amp; Vision</span>
+                  </a>
+                  <a href="index.html#technology" class="nav-dropdown-item" role="menuitem">
+                    <span class="dropdown-item-title">Technology</span>
+                    <span class="dropdown-item-sub">Dry-Cut &amp; Joint-Free Line</span>
+                  </a>
+                  <a href="about.html#lab-reports" class="nav-dropdown-item" role="menuitem">
+                    <span class="dropdown-item-title">Certificates</span>
+                    <span class="dropdown-item-sub">ISO 9001:2015, Lab &amp; Intertek</span>
+                  </a>
+                </div>
+              </div>
+
               <a href="collection.html" class="nav-link">Collection</a>
               <a href="catalog.html" class="nav-link">Catalog</a>
-              <a href="utilities-export.html" class="nav-link">Utilities &amp; Export</a>
+
+              <div class="nav-dropdown">
+                <a href="utilities-export.html" class="nav-link nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+                  <span>Utilities &amp; Export</span>
+                  <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 6l4 4 4-4" />
+                  </svg>
+                </a>
+                <div class="nav-dropdown-menu" role="menu">
+                  <a href="catalog.html#cat-specs" class="nav-dropdown-item" role="menuitem">
+                    <span class="dropdown-item-title">Technical Specification</span>
+                    <span class="dropdown-item-sub">ISO, ASTM &amp; Size Parameters</span>
+                  </a>
+                  <a href="utilities-export.html#packaging" class="nav-dropdown-item" role="menuitem">
+                    <span class="dropdown-item-title">Packing Details</span>
+                    <span class="dropdown-item-sub">Cartons, ISPM-15 Pallets &amp; Sheet</span>
+                  </a>
+                  <a href="utilities-export.html#calculator" class="nav-dropdown-item" role="menuitem">
+                    <span class="dropdown-item-title">Tiles Calculator</span>
+                    <span class="dropdown-item-sub">Box Estimator &amp; FCL Container</span>
+                  </a>
+                </div>
+              </div>
+
               <a href="gallery.html" class="nav-link">Gallery</a>
             </nav>
 
@@ -100,10 +146,39 @@
           <!-- Mobile Slide-Down Drawer -->
           <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
             <a href="index.html" class="mobile-nav-link" aria-current="page">Home</a>
-            <a href="about.html" class="mobile-nav-link">About</a>
+
+            <div class="mobile-nav-group">
+              <button type="button" class="mobile-nav-link mobile-nav-accordion" aria-expanded="false">
+                <span>Corporate</span>
+                <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 6l4 4 4-4" />
+                </svg>
+              </button>
+              <div class="mobile-subnav" hidden>
+                <a href="about.html" class="mobile-subnav-link">About Us</a>
+                <a href="index.html#technology" class="mobile-subnav-link">Technology</a>
+                <a href="about.html#lab-reports" class="mobile-subnav-link">Certificates</a>
+              </div>
+            </div>
+
             <a href="collection.html" class="mobile-nav-link">Collection</a>
             <a href="catalog.html" class="mobile-nav-link">Catalog</a>
-            <a href="utilities-export.html" class="mobile-nav-link">Utilities &amp; Export</a>
+
+            <div class="mobile-nav-group">
+              <button type="button" class="mobile-nav-link mobile-nav-accordion" aria-expanded="false">
+                <span>Utilities &amp; Export</span>
+                <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 6l4 4 4-4" />
+                </svg>
+              </button>
+              <div class="mobile-subnav" hidden>
+                <a href="utilities-export.html" class="mobile-subnav-link">Utilities &amp; Export Overview</a>
+                <a href="catalog.html#cat-specs" class="mobile-subnav-link">Technical Specification</a>
+                <a href="utilities-export.html#packaging" class="mobile-subnav-link">Packing Details</a>
+                <a href="utilities-export.html#calculator" class="mobile-subnav-link">Tiles Calculator</a>
+              </div>
+            </div>
+
             <a href="gallery.html" class="mobile-nav-link">Gallery</a>
             <a href="contact.html" class="mobile-nav-cta">Contact Us</a>
           </nav>
