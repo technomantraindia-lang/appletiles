@@ -511,17 +511,19 @@ document.addEventListener("DOMContentLoaded", () => {
     let unit = "sqft";
     let wastagePct = 0;
 
-    // Physical tile dimensions: 600x100mm = 0.06 sqm (~1.2 kg/pc), 300x300mm = 0.09 sqm (~1.55 kg/pc)
+    // Export packing benchmarks:
+    // Border 100x600mm = 15 pcs/box (0.9 sqm, 12 kg -> 0.06 sqm & 0.8 kg/pc)
+    // Floor 300x300mm  = 10 pcs/box (0.9 sqm, 14.20 kg -> 0.09 sqm & 1.42 kg/pc)
     const TILE_SPECS = {
-      border: { sqmPerTile: 0.06, kgPerTile: 1.2 },
-      floor: { sqmPerTile: 0.09, kgPerTile: 1.55 },
+      border: { sqmPerTile: 0.06, kgPerTile: 0.8, defaultPcsBox: 15 },
+      floor: { sqmPerTile: 0.09, kgPerTile: 1.42, defaultPcsBox: 10 },
     };
 
     const computeEstimate = () => {
       const fmt = calcFormat.value === "floor" ? "floor" : "border";
       const spec = TILE_SPECS[fmt];
       const rawArea = Math.max(0, parseFloat(calcArea.value) || 0);
-      const pcsPerBox = Math.max(1, parseInt(calcPcsBox.value, 10) || 10);
+      const pcsPerBox = Math.max(1, parseInt(calcPcsBox.value, 10) || spec.defaultPcsBox);
 
       const areaSqm = unit === "sqft" ? rawArea * 0.092903 : rawArea;
       const effectiveSqm = areaSqm * (1 + wastagePct / 100);
@@ -562,7 +564,13 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
-    [calcFormat, calcArea, calcPcsBox].forEach((el) => {
+    calcFormat.addEventListener("change", () => {
+      const fmt = calcFormat.value === "floor" ? "floor" : "border";
+      calcPcsBox.value = String(TILE_SPECS[fmt].defaultPcsBox);
+      computeEstimate();
+    });
+
+    [calcArea, calcPcsBox].forEach((el) => {
       el.addEventListener("input", computeEstimate);
       el.addEventListener("change", computeEstimate);
     });
@@ -600,12 +608,12 @@ document.addEventListener("DOMContentLoaded", () => {
   if (fclBtns.length && fclFmtBtns.length && fclArea && fclBoxes && fclPallets && fclWeight) {
     const FCL_DATA = {
       "20ft": {
-        border: { area: "1,440 sq.m", boxes: "1,600 Boxes", pallets: "20 ISPM-15 Pallets", weight: "~26.5 MT" },
-        floor: { area: "1,560 sq.m", boxes: "1,560 Boxes", pallets: "20 ISPM-15 Pallets", weight: "~27.0 MT" },
+        border: { area: "2,073.6 sq.m", boxes: "2,304 Boxes", pallets: '24 Pallets (43.5"×34")', weight: "27,700 Kg" },
+        floor: { area: "1,526.4 sq.m", boxes: "1,696 Boxes", pallets: '53 Pallets (40.5"×31.5")', weight: "24,120 Kg" },
       },
       "40ft": {
-        border: { area: "2,160 sq.m", boxes: "2,400 Boxes", pallets: "24 ISPM-15 Pallets", weight: "~27.8 MT" },
-        floor: { area: "2,300 sq.m", boxes: "2,300 Boxes", pallets: "24 ISPM-15 Pallets", weight: "~28.0 MT" },
+        border: { area: "2,073.6 sq.m", boxes: "2,304 Boxes (Wt. Cap)", pallets: '24 Pallets (43.5"×34")', weight: "27,700 Kg (Max Payload)" },
+        floor: { area: "1,526.4 sq.m", boxes: "1,696 Boxes (Wt. Cap)", pallets: '53 Pallets (40.5"×31.5")', weight: "24,120 Kg (Max Payload)" },
       },
     };
 
@@ -642,6 +650,26 @@ document.addEventListener("DOMContentLoaded", () => {
           b.setAttribute("aria-pressed", String(active));
         });
         renderFcl();
+      });
+    });
+  }
+
+  // Technical Specifications Page: Format filter tabs (Both / 100x600 Border / 300x300 Floor)
+  const specFilterBtns = document.querySelectorAll("[data-spec-filter]");
+  const specPanels = document.querySelectorAll("[data-spec-panel]");
+  if (specFilterBtns.length && specPanels.length) {
+    specFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.specFilter || "all";
+        specFilterBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        specPanels.forEach((panel) => {
+          const show = target === "all" || panel.dataset.specPanel === target;
+          panel.hidden = !show;
+        });
       });
     });
   }
